@@ -10,7 +10,6 @@ export const metadata: Metadata = {
   title: "Daniel Hernández Gil — Agentic AI Developer",
   description:
     "Nine years a software engineer, the last two building multi-agent systems in production with Pydantic AI, on top of text, image, video and 3D pipelines.",
-  icons: { icon: "/favicon.svg" },
   openGraph: {
     title: "Daniel Hernández Gil — Agentic AI Developer",
     description: "Multi-agent systems, generative media pipelines, and the platform work that keeps them up.",
