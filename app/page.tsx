@@ -1,221 +1,225 @@
-"use client"
+import TraceHero from "./components/TraceHero"
+import Reveal from "./components/Reveal"
+import { axis, career, education, me, now, projects, stack } from "./data"
 
-import { useState, useRef, useEffect } from "react"
-import Sidebar from "./components/Sidebar"
-import SocialBar from "./components/SocialBar"
-import Tabs from "./components/Tabs"
-import WindowControls from "./components/WindowControls"
-import Home from "./components/Home"
-import Experience from "./components/Experience"
-import Projects from "./components/Projects"
-import Contact from "./components/Contact"
-import MobileNav from "./components/MobileNav"
-import TerminalComponent from "./components/TerminalComponent"
-import CICDPipeline from "./components/CICDPipeline"
-import { BellRing, GitBranch } from "lucide-react"
-
-const fileIcons = {
-  "Home.jsx": "https://raw.githubusercontent.com/material-extensions/vscode-material-icon-theme/main/icons/react.svg",
-  "Experience.py":
-    "https://raw.githubusercontent.com/material-extensions/vscode-material-icon-theme/main/icons/python.svg",
-  "Projects.json":
-    "https://raw.githubusercontent.com/material-extensions/vscode-material-icon-theme/main/icons/json.svg",
-  "Contact.js":
-    "https://raw.githubusercontent.com/material-extensions/vscode-material-icon-theme/main/icons/javascript.svg",
-  "Demofile": "https://raw.githubusercontent.com/material-extensions/vscode-material-icon-theme/main/icons/docker.svg",
+const hue: Record<string, string> = {
+  ai: "var(--ai)",
+  media: "var(--media)",
+  platform: "var(--platform)",
+  quality: "var(--quality)",
+  stack: "var(--stack)",
 }
 
-interface Tab {
-  name: string
-  icon: string
-}
+const SPAN = axis.to - axis.from
+const pct = (year: number) => ((year - axis.from) / SPAN) * 100
 
-export default function VSCodePortfolio() {
-  const [openTabs, setOpenTabs] = useState<Tab[]>([{ name: "Home.jsx", icon: fileIcons["Home.jsx"] }])
-  const [activeTab, setActiveTab] = useState("Home.jsx")
-  const [isTerminalOpen, setIsTerminalOpen] = useState(false)
-  const [terminalHeight, setTerminalHeight] = useState(200)
-  const mainContentRef = useRef<HTMLDivElement>(null)
-  const [contentWidth, setContentWidth] = useState(0)
-  const [userName, setUserName] = useState("")
-  const [projectName, setProjectName] = useState("")
-
-  useEffect(() => {
-    const updateContentWidth = () => {
-      if (mainContentRef.current) {
-        setContentWidth(mainContentRef.current.offsetWidth)
-      }
-    }
-
-    updateContentWidth()
-    window.addEventListener("resize", updateContentWidth)
-    return () => window.removeEventListener("resize", updateContentWidth)
-  }, [])
-
-  useEffect(() => {
-    const body = document.body
-    if (isTerminalOpen) {
-      body.style.overflow = "hidden"
-    } else {
-      body.style.overflow = ""
-    }
-
-    return () => {
-      body.style.overflow = ""
-    }
-  }, [isTerminalOpen])
-
-  const handleTabClick = (fileName: string) => {
-    if (!openTabs.some((tab) => tab.name === fileName)) {
-      setOpenTabs([...openTabs, { name: fileName, icon: fileIcons[fileName] }])
-    }
-    setActiveTab(fileName)
-  }
-
-  const handleTabClose = (fileName: string) => {
-    const newTabs = openTabs.filter((tab) => tab.name !== fileName)
-    setOpenTabs(newTabs)
-    if (activeTab === fileName) {
-      setActiveTab(newTabs[newTabs.length - 1]?.name || "")
-    }
-  }
-
-  const handleTabsReorder = (newTabs: Tab[]) => {
-    setOpenTabs(newTabs)
-  }
-
-  const renderContent = () => {
-    switch (activeTab) {
-      case "Home.jsx":
-        return <Home />
-      case "Experience.py":
-        return <Experience />
-      case "Projects.json":
-        return <Projects />
-      case "Contact.js":
-        return <Contact />
-      case "Demofile":
-        return (
-          <CICDPipeline
-            userName={userName}
-            setUserName={setUserName}
-            projectName={projectName}
-            setProjectName={setProjectName}
-          />
-        )
-      default:
-        return null
-    }
-  }
-
-  const handleTerminalResize = (e: React.MouseEvent<HTMLDivElement>) => {
-    const startY = e.clientY
-    const startHeight = terminalHeight
-
-    const handleMouseMove = (e: MouseEvent) => {
-      const deltaY = startY - e.clientY
-      const newHeight = Math.max(100, Math.min(startHeight + deltaY, window.innerHeight - 100))
-      setTerminalHeight(newHeight)
-    }
-
-    const handleMouseUp = () => {
-      document.removeEventListener("mousemove", handleMouseMove)
-      document.removeEventListener("mouseup", handleMouseUp)
-    }
-
-    document.addEventListener("mousemove", handleMouseMove)
-    document.addEventListener("mouseup", handleMouseUp)
-  }
-
-  const isUserInfoFilled = () => {
-    return userName.trim() !== "" && projectName.trim() !== ""
-  }
-
+export default function Page() {
   return (
-    <div className="flex flex-col h-screen text-gray-300 bg-[#1e1e1e]">
-      <WindowControls />
-      <div className="flex flex-1 overflow-hidden">
-        {/* SocialBar */}
-        <div className="hidden md:flex flex-col h-full">
-          <SocialBar
-            onEmailClick={() => handleTabClick("Contact.js")}
-            setActiveFile={(fileName) => {
-              if (fileName === "Terminal") {
-                setIsTerminalOpen(true)
-              } else {
-                handleTabClick(fileName)
-              }
-            }}
-          />
+    <>
+      <header className="topbar">
+        <div className="wrap topbar-in">
+          <a className="brand" href="#top">
+            daniel<span>.hergil</span>
+          </a>
+          <nav className="navlinks">
+            <a href="#now">Now</a>
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="#stack">Stack</a>
+          </nav>
+          <a className="btn" href="#contact">
+            Get in touch
+          </a>
         </div>
-        {/* Sidebar */}
-        <div className="hidden md:flex flex-col h-full">
-          <Sidebar activeFile={activeTab} setActiveFile={handleTabClick} />
-        </div>
-        {/* Main Content */}
-        <div ref={mainContentRef} className="flex flex-col flex-1 overflow-hidden">
-          <Tabs
-            tabs={openTabs}
-            activeTab={activeTab}
-            onTabClick={setActiveTab}
-            onTabClose={handleTabClose}
-            onTabsReorder={handleTabsReorder}
-          />
-          <div className="flex-1 overflow-auto custom-scrollbar">{renderContent()}</div>
-        </div>
-      </div>
-      {/* Terminal */}
-      {isTerminalOpen && (
-        <div
-          className="absolute bottom-6 left-[19rem] right-0 bg-[#1e1e1e] border-t border-gray-700 z-40"
-          style={{
-            height: `${terminalHeight}px`,
-            pointerEvents: "auto",
-          }}
-        >
-          <div
-            className="absolute top-0 left-0 right-0 h-1 bg-gray-700 cursor-row-resize"
-            onMouseDown={handleTerminalResize}
-          />
-          <div className="flex justify-between items-center bg-[#2d2d2d] text-gray-400 px-4 py-1 border-b border-gray-700">
-            <span>Terminal of Wonders</span>
-            <button onClick={() => setIsTerminalOpen(false)} className="text-gray-400 hover:text-red-500">
-              ✕
-            </button>
+      </header>
+
+      <main id="top">
+        {/* ---------- hero ---------- */}
+        <section className="wrap hero">
+          <div className="hero-head">
+            <div className="hero-id">
+              <div>
+                <div className="mono" style={{ color: "var(--ink-faint)" }}>
+                  {me.role} · {me.location}
+                </div>
+                <h1 className="display hero-name">
+                  Daniel
+                  <br />
+                  Hernández Gil
+                </h1>
+              </div>
+              <img className="avatar" src="/avatar.png" alt={me.name} width={128} height={128} />
+            </div>
+            <p className="hero-role">
+              I build systems where several agents each own one job — and I keep them running.{" "}
+              <b>Ask the orchestrator below.</b>
+            </p>
           </div>
-          <div className="h-[calc(100%-32px)] w-full overflow-hidden">
-            <TerminalComponent
-              height={terminalHeight - 22}
-              onRunPipeline={() => handleTabClick("Demofile")}
-              isUserInfoFilled={isUserInfoFilled}
-            />
+
+          <TraceHero />
+        </section>
+
+        {/* ---------- now ---------- */}
+        <section className="wrap section" id="now">
+          <div className="eyebrow mono">2024 — present</div>
+          <h2 className="display h2">What I&rsquo;m building</h2>
+          <p className="lede">
+            At Game Strategies I&rsquo;m building a new product around a set of agents with separate
+            responsibilities, coordinated with Pydantic AI and connected to the infrastructure the company
+            already runs.
+          </p>
+          <Reveal>
+            <div className="cards">
+              {now.map((c) => (
+                <article className="card" key={c.title}>
+                  <span className="tick" style={{ background: hue[c.tone] }} aria-hidden />
+                  <h3>{c.title}</h3>
+                  <p>{c.body}</p>
+                </article>
+              ))}
+            </div>
+          </Reveal>
+        </section>
+
+        {/* ---------- work ---------- */}
+        <section className="wrap section" id="work">
+          <div className="eyebrow mono">Selected work</div>
+          <h2 className="display h2">Things I shipped</h2>
+          <p className="lede">
+            These run inside a company, so the repositories stay closed. What follows is the shape of each
+            system and what I owned in it — happy to walk through the architecture in a call.
+          </p>
+          {projects.map((p, i) => (
+            <Reveal key={p.name} delay={i * 70}>
+              <article className="proj">
+                <h3 className="proj-name">
+                  {p.name}
+                  <span className="pill">{p.status}</span>
+                </h3>
+                <div>
+                  <p>{p.summary}</p>
+                  <div className="tags">
+                    {p.tags.map((t) => (
+                      <span className="tag" key={t}>
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            </Reveal>
+          ))}
+        </section>
+
+        {/* ---------- experience ---------- */}
+        <section className="wrap section" id="experience">
+          <div className="eyebrow mono">2017 — present</div>
+          <h2 className="display h2">Nine years, on one axis</h2>
+          <p className="lede">
+            Each bar is a role placed on the same timeline. Read it top to bottom and you get the short
+            version: test automation, then the platform underneath it, then the agents on top.
+          </p>
+
+          <div className="axis mono" aria-hidden>
+            {[2017, 2019, 2021, 2023, 2025].map((y) => (
+              <span key={y} style={{ left: `${pct(y)}%` }}>
+                {y}
+              </span>
+            ))}
+            <span style={{ left: "100%" }}>now</span>
           </div>
-        </div>
-      )}
-      <MobileNav activeTab={activeTab} setActiveTab={handleTabClick} />
-      {/* Footer */}
-      <div className="hidden md:flex h-[24px] bg-gray-700 text-white text-xs items-center justify-between px-2 z-50 relative">
-        <div className="flex items-center space-x-2">
-          <button className="flex items-center space-x-2 hover:bg-[#5e6a72] px-1 rounded" onClick={() => window.open('https://github.com/danielhergil', '_blank')}>
-            <GitBranch className="w-4 h-4" />
-            <span>main</span>
-          </button>
-        </div>
-        <div className="flex items-center space-x-4">
-          <button className="hover:bg-[#5e6a72] px-1">Spaces: 2</button>
-          <button className="hover:bg-[#5e6a72] px-1">UTF-8</button>
-          <button className="hover:bg-[#5e6a72] px-1">CRLF</button>
-          <button className="hover:bg-[#5e6a72] px-1">{"{}"} JavaScript JSX</button>
-          <button className="flex items-center space-x-1 hover:bg-[#5e6a72] px-1">
-            <img src="double-tick.svg" alt="DoubleTick" className="w-5 h-5 " style={{ filter: 'brightness(0) invert(1)' }}/>
-            <span>Prettier</span>
-          </button>
-          <button className="hover:bg-[#5e6a72] px-1">
-          <BellRing className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-    </div>
+
+          {career.map((job) => (
+            <Reveal key={job.role + job.company}>
+              <article className="job">
+                <div className="job-head">
+                  <h3 className="job-role">{job.role}</h3>
+                  <span className="job-co">{job.company}</span>
+                  <span className="job-when mono">{job.period}</span>
+                </div>
+                <div className="job-track">
+                  <span
+                    className="job-bar"
+                    style={{
+                      left: `${pct(job.from)}%`,
+                      width: `${pct(job.to) - pct(job.from)}%`,
+                      background: hue[job.tone],
+                    }}
+                  />
+                </div>
+                <ul>
+                  {job.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              </article>
+            </Reveal>
+          ))}
+        </section>
+
+        {/* ---------- stack ---------- */}
+        <section className="wrap section" id="stack">
+          <div className="eyebrow mono">Core stack</div>
+          <h2 className="display h2">What I reach for</h2>
+          <Reveal>
+            <div className="stackgrid">
+              {stack.map((g) => (
+                <div key={g.group}>
+                  <h3>
+                    <span className="dot" style={{ background: hue[g.tone] }} aria-hidden />
+                    {g.group}
+                  </h3>
+                  <div className="tags">
+                    {g.items.map((i) => (
+                      <span className="tag" key={i}>
+                        {i}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </section>
+
+        {/* ---------- contact ---------- */}
+        <section className="wrap" id="contact">
+          <Reveal>
+            <div className="contact">
+              <h2>
+                Got an agent
+                <br />
+                that needs to ship?
+              </h2>
+              <p>
+                I&rsquo;m most useful where agents have to touch real systems and stay up afterwards. Send me
+                the problem and I&rsquo;ll tell you straight whether agents are the right tool for it.
+              </p>
+              <div className="contact-links">
+                <a className="btn" href={`mailto:${me.email}`}>
+                  {me.email}
+                </a>
+                <a className="btn btn-ghost" href={me.cv} download>
+                  Download CV
+                </a>
+                <a className="btn btn-ghost" href={me.github} target="_blank" rel="noreferrer">
+                  GitHub
+                </a>
+                <a className="btn btn-ghost" href={me.linkedin} target="_blank" rel="noreferrer">
+                  LinkedIn
+                </a>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+
+        <footer className="wrap footer mono">
+          <span>
+            {education.degree} · {education.school} · {education.years}
+          </span>
+          <span>{education.languages}</span>
+        </footer>
+      </main>
+    </>
   )
 }
-
