@@ -1,163 +1,151 @@
 // Single source of content for the whole page. Edit here, not in the components.
+// Facts come from the candidate profile. No download, subscriber or revenue numbers on purpose.
 
 export const me = {
   name: "Daniel Hernández Gil",
-  role: "Agentic AI Developer",
+  role: "AI Product Engineer",
   location: "Madrid, Spain",
   email: "daniel.hergil@gmail.com",
   github: "https://github.com/danielhergil",
-  linkedin: "https://www.linkedin.com/in/daniel-hernandez-gil",
   cv: "/daniel-hernandez-gil-cv.pdf",
+  intro: "I build products where AI agents do the work and a person approves what matters.",
 }
 
-/** The hero run. `start` and `dur` are milliseconds on a shared axis. */
-export const runTotal = 1840
+export const about = [
+  "I am an AI product engineer in Madrid. At Game Strategies I build a platform where specialised agents co-author a game design document and image, video, 3D and audio models make the content, until a pipeline assembles a playable game.",
+  "On my own I design, build and publish apps: a live sports streaming app and two exam-prep apps, on Android and iOS, from the first idea to people paying for them. I started in QA and DevOps, so I check what an AI produces before a user sees it. I build with Claude Code every day.",
+  "I work remotely from Spain, in Spanish or English.",
+]
 
-export const spans = [
-  { name: "orchestrator.run", kind: "agent", start: 0, dur: 1840, depth: 0 },
-  { name: "resume_agent", kind: "agent", start: 60, dur: 420, depth: 1 },
-  { name: "fetch_resume", kind: "tool", start: 90, dur: 210, depth: 2 },
-  { name: "work_agent", kind: "agent", start: 500, dur: 520, depth: 1 },
-  { name: "list_roles", kind: "tool", start: 530, dur: 180, depth: 2 },
-  { name: "rank_impact", kind: "tool", start: 730, dur: 250, depth: 2 },
-  { name: "media_agent", kind: "agent", start: 1040, dur: 380, depth: 1 },
-  { name: "pipeline.stats", kind: "tool", start: 1070, dur: 300, depth: 2 },
-  { name: "synthesize", kind: "llm", start: 1440, dur: 400, depth: 1 },
+/** Sample trace of the game-creation platform. Illustrative, not a real run. */
+export const trace = [
+  { name: "orchestrator", kind: "agent", depth: 0, note: "receives the brief" },
+  { name: "design_agent", kind: "agent", depth: 1, note: "co-authors the Game Design Document" },
+  { name: "review_agent", kind: "agent", depth: 2, note: "checks the document before anything is generated" },
+  { name: "media_agent", kind: "agent", depth: 1, note: "asks the models for content" },
+  { name: "image model", kind: "model", depth: 2, note: "art" },
+  { name: "video model", kind: "model", depth: 2, note: "cutscenes" },
+  { name: "3D model", kind: "model", depth: 2, note: "objects and characters" },
+  { name: "audio model", kind: "model", depth: 2, note: "music and sound" },
+  { name: "assembler", kind: "tool", depth: 1, note: "builds the playable game" },
 ] as const
 
-export const runQuery = "who is daniel and what can he build?"
+export type Project = {
+  id: string
+  name: string
+  years: string
+  line: string
+  tags: string[]
+  links: { label: string; href: string }[]
+  paragraphs: string[]
+  bullets?: string[]
+  images?: { src: string; alt: string; w: number; h: number }[]
+  trace?: boolean
+}
 
-export const runAnswer =
-  "Nine years a software engineer, the last two building multi-agent systems that run in production. " +
-  "He coordinates specialised agents with Pydantic AI over text, image, video and 3D pipelines. " +
-  "Before agents: SRE and QA — which is why what he ships stays up."
-
-export const runStats = [
-  { value: "9 yrs", label: "shipping software" },
-  { value: "2 yrs", label: "agents in production" },
-  { value: "4", label: "modalities orchestrated" },
-]
-
-export const now = [
+export const projects: Project[] = [
   {
-    title: "Multi-agent orchestration",
-    body: "Several agents, each with one responsibility, coordinated with Pydantic AI and wired into the systems and infrastructure the company already runs.",
-    tone: "ai",
-  },
-  {
-    title: "Generative media pipelines",
-    body: "Text, image, video and 3D models combined into a single workflow, plus the backend and frontend around it.",
-    tone: "media",
-  },
-  {
-    title: "Shipped, not demoed",
-    body: "Claude Code and Codex daily, from first prototype to the code that ships, against delivery dates agreed with the business.",
-    tone: "platform",
-  },
-]
-
-export const projects = [
-  {
-    name: "Trellis2 API",
-    summary:
-      "Inference API that turns a single image into a 3D model, running TRELLIS.2 on H100 GPUs. Synchronous calls for small jobs, a queue for everything else.",
-    tags: ["Python", "FastAPI", "Docker", "GPU"],
-    tone: "media",
-    status: "private",
-  },
-  {
+    id: "calypso",
     name: "Calypso",
-    summary:
-      "Android app for streaming live sports: camera control from the phone and real-time overlays drawn on top of the video feed.",
-    tags: ["Kotlin", "Android", "RTMP/SRT"],
-    tone: "ai",
-    status: "private",
+    years: "2025 to now",
+    line: "Stream a match from one phone, with live scoreboards and instant replays. Android and iOS.",
+    tags: ["Kotlin", "Swift", "Firebase", "Cloud Run", "RevenueCat"],
+    links: [{ label: "calypso-app.es", href: "https://www.calypso-app.es/" }],
+    paragraphs: [
+      "The app films, draws the scoreboard and replays over the video, and sends it live over RTMP to YouTube or any server. Native Kotlin on Android, native Swift on iOS, in 11 languages. The backend is Firebase plus a Cloud Run API, and subscriptions run through RevenueCat.",
+      "Product decisions I made: instant replays inside the live stream, because no app I knew of offered them, and sport overlays such as football, where the audience was larger.",
+      "A technical decision: I started the Android UI in Jetpack Compose. A scoreboard update re-rendered the camera preview and the live stream stuttered, so I moved that screen to XML views, where an overlay change leaves the camera view alone.",
+      "To learn why some markets installed the app but never streamed, I added per-region and stream-failure metrics: failed at start, cancelled while connecting, dropped after retries.",
+      "The promo reels come from a director agent that writes the script and the shot list. Python tools make a still from a frame of a real match, animate it, and place the real app recording over a green screen. Every paid call prints its real cost, and nothing is generated until I say yes.",
+    ],
+    images: [
+      { src: "/work/app-home.webp", alt: "Calypso home screen on Android", w: 760, h: 1624 },
+      { src: "/work/scoreboard.webp", alt: "Calypso scoreboard editor", w: 941, h: 1672 },
+      { src: "/work/app-camera.webp", alt: "Calypso camera screen with a live scoreboard", w: 620, h: 1344 },
+    ],
   },
   {
-    name: "Web Motion Atlas",
-    summary:
-      "Catalogue of web motion and layout patterns that composes a chosen pattern into a precise prompt for a coding agent.",
-    tags: ["React", "TypeScript", "GSAP"],
-    tone: "platform",
-    status: "private",
+    id: "oposipro",
+    name: "OposiPro",
+    years: "2026 to now",
+    line: "Exam-prep apps for Spanish civil-service exams, with LLM-written questions that pass four automated gates.",
+    tags: ["Kotlin Multiplatform", "Firebase", "LLM evals"],
+    links: [{ label: "opsipro.es", href: "https://opsipro.es/" }],
+    paragraphs: [
+      "Two apps, Guardia Civil and Administrativo, from one Kotlin Multiplatform codebase, live on Google Play and the App Store with a Premium subscription.",
+      "An LLM writes the questions from the legal texts. Each one must pass 4 automated gates, and one of them is a review by a model from a different family, before a student sees it. Premium mock exams are written by one model and reviewed by another.",
+    ],
+    bullets: [
+      "1,399 explanations that cite the exact legal article.",
+      "An adaptive engine with per-topic Elo and spaced repetition.",
+      "Offline first, with optional cloud sync.",
+    ],
+    images: [
+      { src: "/work/app-examenes.webp", alt: "OposiPro mock exams screen", w: 600, h: 1333 },
+      { src: "/work/app-explicacion.webp", alt: "OposiPro answer explanation citing a legal article", w: 600, h: 1333 },
+    ],
+  },
+  {
+    id: "platform",
+    name: "Game-creation platform",
+    years: "2023 to now",
+    line: "At Game Strategies. A brief goes in, a playable game comes out, made by agents and generative models.",
+    tags: ["Multi-agent systems", "Claude Code", "Generative media"],
+    links: [],
+    paragraphs: [
+      "Specialised agents co-author the Game Design Document. Image, video, 3D and audio models produce the content. A pipeline assembles it into the game. This one is company work, so the code is closed.",
+      "For 3D, I served TRELLIS 2 behind an API on RunPod to make models from images. Now I also use the Tripo and Meshy APIs, and Claude driving headless Blender.",
+    ],
+    trace: true,
+  },
+  {
+    id: "purrchase",
+    name: "Purrchase",
+    years: "2026",
+    line: "Open-source alternative to RevenueCat: a self-hostable subscription backend, a dashboard and SDKs for iOS and Android.",
+    tags: ["TypeScript", "Swift"],
+    links: [{ label: "github.com/danielhergil/purrchase", href: "https://github.com/danielhergil/purrchase" }],
+    paragraphs: [],
   },
 ]
-
-/** Career spans. Dates are decimal years so the bars share one axis. */
-export const axis = { from: 2017, to: 2026.7 }
 
 export const career = [
   {
-    role: "Agentic AI Developer",
+    role: "AI Product Engineer",
     company: "Game Strategies",
-    period: "2024 — present",
-    from: 2024,
-    to: 2026.7,
-    tone: "ai",
-    points: [
-      "Building a new product around several agents with different responsibilities, coordinated with Pydantic AI.",
-      "Built the pipelines that combine text, image, video and 3D models into one workflow, and the backend and frontend around them.",
-      "Coding agents daily to take ideas from concept to a working MVP, on the dates agreed with the business.",
-    ],
+    note: "Formerly Gamelearn, game-based learning. Official title: QA Engineer.",
+    period: "2023 to now",
   },
   {
-    role: "SRE & Tooling Engineer",
+    role: "QA Automation & DevOps Engineer",
     company: "Game Strategies",
-    period: "2022 — 2024",
-    from: 2022,
-    to: 2024,
-    tone: "platform",
-    points: [
-      "Internal tools that gave developers their own view of Kubernetes — logs, service state, deployments — so they stopped escalating to diagnose.",
-      "Automated the whole product's deployments with Argo Workflows, Argo Events, Docker and Ansible, replacing steps still done by hand.",
-      "Ran the infrastructure across cloud environments: networking, monitoring, production troubleshooting.",
-    ],
-  },
-  {
-    role: "QA Automation Engineer",
-    company: "Game Strategies",
-    period: "2020 — 2022",
-    from: 2020.1,
-    to: 2022,
-    tone: "quality",
-    points: [
-      "End-to-end suites for a microservices architecture in Python and JavaScript, taking coverage up by 80%.",
-      "Automated API checks in the CI pipelines with GitHub Actions, and fixed the defects directly in backend and frontend code.",
-    ],
+    note: "End-to-end tests for a microservices system, coverage up 80%. Pipelines with GitHub Actions and Argo Workflows, Kubernetes with Docker and Ansible.",
+    period: "2020 to 2023",
   },
   {
     role: "Full Stack Developer",
     company: "CEITA SL",
-    period: "2018 — 2020",
-    from: 2018.1,
-    to: 2020.1,
-    tone: "stack",
-    points: [
-      "Java, BPM and PostgreSQL for a banking client.",
-      "Built a test automation framework with Java and FitNesse, and handled releases across frontend, backend and database.",
-    ],
+    note: "Java, Appian BPM and PostgreSQL for a banking client.",
+    period: "2018 to 2020",
   },
   {
     role: "Software Engineer",
     company: "Indra",
-    period: "2017 — 2018",
-    from: 2017.1,
-    to: 2018.1,
-    tone: "stack",
-    points: ["Frontend and backend with Java and REST services, in a shared codebase with a large team."],
+    note: "Java for defence systems: radio data-transfer protocols, drivers and Swing interfaces.",
+    period: "2017 to 2018",
   },
 ]
 
 export const stack = [
-  { group: "AI & agents", tone: "ai", items: ["Multi-agent systems", "Pydantic AI", "Claude Code", "Codex", "Generative media"] },
-  { group: "Build", tone: "media", items: ["Python", "JavaScript", "FastAPI", "React"] },
-  { group: "Platform", tone: "platform", items: ["Kubernetes", "Docker", "Argo Workflows", "GitHub Actions", "Ansible", "Redis"] },
-  { group: "Quality", tone: "quality", items: ["Playwright", "E2E & API testing", "CI/CD"] },
+  { group: "Agents and models", items: "multi-agent systems, Claude Code, LLM evals, image, video, 3D and audio models" },
+  { group: "Build", items: "Kotlin and Kotlin Multiplatform, Python, TypeScript and Node.js, Swift and SwiftUI, Java" },
+  { group: "Cloud and delivery", items: "Firebase, Google Cloud Run, PostgreSQL, Redis, Kubernetes, Docker, GitHub Actions, Argo Workflows" },
+  { group: "Quality", items: "Playwright, end-to-end and API testing, CI gates" },
 ]
 
 export const education = {
-  degree: "BSc Telecommunications Engineering",
+  degree: "B.Sc. Telecommunication Systems Engineering",
   school: "Universidad Politécnica de Madrid",
-  years: "2009 — 2014",
-  languages: "Spanish (native) · English (advanced) · Greek (beginner)",
+  years: "2009 to 2016",
+  languages: "Spanish (native), English (professional), Greek (beginner)",
 }
