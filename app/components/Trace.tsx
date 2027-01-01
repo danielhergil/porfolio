@@ -1,12 +1,12 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useState, type CSSProperties } from "react"
 import { trace } from "../data"
 
 // Plays the sample run once: rows appear in order. Reduced motion shows the finished trace.
 export default function Trace() {
-  const [run, setRun] = useState(0)
-  const [shown, setShown] = useState(trace.length)
+  const [run, setRun] = useState<number>(0)
+  const [shown, setShown] = useState<number>(trace.length)
 
   useEffect(() => {
     if (run === 0) return
@@ -23,7 +23,7 @@ export default function Trace() {
           <li
             key={s.name}
             className={`row row-${s.kind}${i < shown ? " on" : ""}`}
-            style={{ paddingInlineStart: `${s.depth * 1.6}rem` }}
+            style={{ "--depth": s.depth } as CSSProperties}
           >
             <span className="row-name">{s.name}</span>
             <span className="row-note">{s.note}</span>
