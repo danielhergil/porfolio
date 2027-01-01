@@ -93,10 +93,10 @@ export const projects: Project[] = [
     name: "Game-creation platform",
     years: "2023 to now",
     line: "At Game Strategies. A brief goes in, a playable game comes out, made by agents and generative models.",
-    tags: ["Multi-agent systems", "Claude Code", "Generative media"],
+    tags: ["Multi-agent systems", "Pydantic AI", "Python", "Generative media"],
     links: [],
     paragraphs: [
-      "Specialised agents co-author the Game Design Document. Image, video, 3D and audio models produce the content. A pipeline assembles it into the game. This one is company work, so the code is closed.",
+      "Specialised agents, coordinated with Pydantic AI, co-author the Game Design Document. Image, video, 3D and audio models produce the content. A pipeline assembles it into the game. This one is company work, so the code is closed.",
       "My focus now is running it in production: lower AI costs, and better and more consistent results.",
       "For 3D, I wrote a Python and FastAPI service that runs TRELLIS 2 on RunPod GPUs and turns an image into a model, with direct calls and queued jobs. Now I also use the Tripo and Meshy APIs, and Claude driving headless Blender.",
     ],
@@ -141,7 +141,7 @@ export const career = [
 ]
 
 export const stack = [
-  { group: "Agents and models", items: "multi-agent systems, Claude Code, LLM evals, image, video, 3D and audio models" },
+  { group: "Agents and models", items: "multi-agent systems, Pydantic AI, Claude Code, LLM evals, image, video, 3D and audio models" },
   { group: "Build", items: "TypeScript and Node.js, Python and FastAPI, Kotlin and Kotlin Multiplatform, Swift and SwiftUI, Java" },
   { group: "Cloud and delivery", items: "Cloudflare Workers, Firebase, Google Cloud Run, PostgreSQL, Redis, Kubernetes, Docker, GitHub Actions, Argo Workflows" },
   { group: "Quality", items: "Playwright, end-to-end and API testing, CI gates" },
