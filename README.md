@@ -23,7 +23,7 @@ app/
   page.tsx           the page, top to bottom
   components/
     Trace.tsx        sample agent trace (client)
-public/work/         screenshots from the Calypso and OposiPro sites
+public/work/         screenshots from Opozi and Calypso
 public/daniel-hernandez-gil-cv.pdf   CV download (replace the file to update)
 ```
 

@@ -6,7 +6,7 @@ export default function Page() {
     <div className="shell">
       <header className="side">
         <div className="side-in">
-          <img className="avatar" src="/avatar.png" alt="Daniel Hernández Gil" width={88} height={88} />
+          <img className="avatar" src="/avatar.jpg" alt="Daniel Hernández Gil" width={88} height={88} />
           <h1>{me.name}</h1>
           <p className="role">{me.role}</p>
           <p className="intro">{me.intro}</p>
@@ -124,7 +124,7 @@ export default function Page() {
           <p>
             {education.degree}, {education.school}, {education.years}. {education.languages}.
           </p>
-          <p>Screenshots come from the Calypso and OposiPro apps. Font: Figtree (OFL).</p>
+          <p>Screenshots come from Opozi and Calypso. Font: Figtree (OFL).</p>
         </footer>
       </main>
     </div>

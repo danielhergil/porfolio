@@ -13,7 +13,7 @@ export const me = {
 
 export const about = [
   "I am an AI product engineer in Madrid. At Game Strategies I build a platform where specialised agents co-author a game design document and image, video, 3D and audio models make the content, until a pipeline assembles a playable game.",
-  "On my own I design, build and publish apps: a live sports streaming app and two exam-prep apps, on Android and iOS, from the first idea to people paying for them. I started in QA and DevOps, so I check what an AI produces before a user sees it. I build with Claude Code every day.",
+  "On my own I design, build and run products: Opozi, a web app that prepares people for Spanish public exams, and Calypso, a live sports streaming app for Android and iOS. I started in QA and DevOps, so I check what an AI produces before a user sees it. I build with Claude Code every day.",
   "I work remotely from Spain, in Spanish or English.",
 ]
 
@@ -45,6 +45,30 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: "opozi",
+    name: "Opozi",
+    years: "2026 to now",
+    line: "Name a Spanish public exam and AI prepares the syllabus, questions, lessons, podcasts and mock exams.",
+    tags: ["TypeScript", "Preact", "Cloudflare Workers", "Stripe", "LLM evals"],
+    links: [{ label: "opozi.es", href: "https://opozi.es/" }],
+    paragraphs: [
+      "A web app that installs on the phone and works offline. It finds the official syllabus, links each topic to the law it comes from, and creates the study material on demand. It is live, with accounts and Stripe payments. Users top up a balance, so there is no subscription.",
+      "No question is trusted because a model wrote it. Code checks that it cites a real article and that the answer is in the text, and then a model from another family reviews it. When you answer, you see the article with the exact sentence highlighted.",
+      "I chose that reviewer by measuring: 80 questions with known answers, 50 of them with a planted defect. The winner caught about 90% of the defects and cost roughly half as much per question as the reviewer I had.",
+      "I build it with Claude Code inside a harness I set up: written rules, my approval before it touches payments or user data, a hook that blocks the agent while types or tests fail, and a code review by a model from another company.",
+    ],
+    bullets: [
+      "Jobs run in queues and recover on their own after a failure. Anything that can't be delivered goes back to the balance.",
+      "Stored laws are compared with their official text every day, and outdated questions are withdrawn.",
+      "An agent writes and renders the promo reels under a cost cap. Nothing is published until I approve it in Telegram.",
+    ],
+    images: [
+      { src: "/work/opozi-hoy.webp", alt: "Opozi home screen with the daily session", w: 600, h: 1298 },
+      { src: "/work/opozi-respuesta.webp", alt: "Opozi answer with the legal article and the key sentence highlighted", w: 600, h: 1708 },
+      { src: "/work/opozi-plan.webp", alt: "Opozi study plan up to the exam date", w: 600, h: 1298 },
+    ],
+  },
+  {
     id: "calypso",
     name: "Calypso",
     years: "2025 to now",
@@ -65,27 +89,6 @@ export const projects: Project[] = [
     ],
   },
   {
-    id: "oposipro",
-    name: "OposiPro",
-    years: "2026 to now",
-    line: "Exam-prep apps for Spanish civil-service exams, with LLM-written questions that pass four automated gates.",
-    tags: ["Kotlin Multiplatform", "Firebase", "LLM evals"],
-    links: [{ label: "opsipro.es", href: "https://opsipro.es/" }],
-    paragraphs: [
-      "Two apps, Guardia Civil and Administrativo, from one Kotlin Multiplatform codebase, live on Google Play and the App Store with a Premium subscription.",
-      "An LLM writes the questions from the legal texts. Each one must pass 4 automated gates, and one of them is a review by a model from a different family, before a student sees it. Premium mock exams are written by one model and reviewed by another.",
-    ],
-    bullets: [
-      "1,399 explanations that cite the exact legal article.",
-      "An adaptive engine with per-topic Elo and spaced repetition.",
-      "Offline first, with optional cloud sync.",
-    ],
-    images: [
-      { src: "/work/app-examenes.webp", alt: "OposiPro mock exams screen", w: 600, h: 1333 },
-      { src: "/work/app-explicacion.webp", alt: "OposiPro answer explanation citing a legal article", w: 600, h: 1333 },
-    ],
-  },
-  {
     id: "platform",
     name: "Game-creation platform",
     years: "2023 to now",
@@ -94,7 +97,8 @@ export const projects: Project[] = [
     links: [],
     paragraphs: [
       "Specialised agents co-author the Game Design Document. Image, video, 3D and audio models produce the content. A pipeline assembles it into the game. This one is company work, so the code is closed.",
-      "For 3D, I served TRELLIS 2 behind an API on RunPod to make models from images. Now I also use the Tripo and Meshy APIs, and Claude driving headless Blender.",
+      "My focus now is running it in production: lower AI costs, and better and more consistent results.",
+      "For 3D, I wrote a Python and FastAPI service that runs TRELLIS 2 on RunPod GPUs and turns an image into a model, with direct calls and queued jobs. Now I also use the Tripo and Meshy APIs, and Claude driving headless Blender.",
     ],
     trace: true,
   },
@@ -113,7 +117,7 @@ export const career = [
   {
     role: "AI Product Engineer",
     company: "Game Strategies",
-    note: "Formerly Gamelearn, game-based learning. Official title: QA Engineer.",
+    note: "Formerly Gamelearn, game-based learning. A multi-agent platform that turns a brief into a playable game.",
     period: "2023 to now",
   },
   {
@@ -138,8 +142,8 @@ export const career = [
 
 export const stack = [
   { group: "Agents and models", items: "multi-agent systems, Claude Code, LLM evals, image, video, 3D and audio models" },
-  { group: "Build", items: "Kotlin and Kotlin Multiplatform, Python, TypeScript and Node.js, Swift and SwiftUI, Java" },
-  { group: "Cloud and delivery", items: "Firebase, Google Cloud Run, PostgreSQL, Redis, Kubernetes, Docker, GitHub Actions, Argo Workflows" },
+  { group: "Build", items: "TypeScript and Node.js, Python and FastAPI, Kotlin and Kotlin Multiplatform, Swift and SwiftUI, Java" },
+  { group: "Cloud and delivery", items: "Cloudflare Workers, Firebase, Google Cloud Run, PostgreSQL, Redis, Kubernetes, Docker, GitHub Actions, Argo Workflows" },
   { group: "Quality", items: "Playwright, end-to-end and API testing, CI gates" },
 ]
 
